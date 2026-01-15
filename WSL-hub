@@ -7,8 +7,17 @@ TITLE=$(basename $PWD)
 git init
 git add .
 git commit -m "Initial commit"
+echo "Do you want to add a readme? [y/n]"
+read README
+if [ "$README" = "y" ]; then
+    echo "What is your message"
+    read DESC
+    echo "$DESC" > README.md
+    git add README.md
+    git commit -m "Added README"
+fi
 gh repo create $TITLE --public
-git remote add origin git@github.com:DeltaDarems/$TITLE.git
+git remote add origin git@github.com:DeltaDarems/$TITLE.git  || exit 1
 
 CURRENT_BRANCH=$(git branch --show-current)
-git push origin $CURRENT_BRANCH || exit 1
+git push -u origin "$CURRENT_BRANCH" || exit 1
